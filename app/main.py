@@ -20,14 +20,13 @@ logger = logging.getLogger(__name__)
 resource = Resource.create({"service.name": "fastapi-service"})
 trace.set_tracer_provider(TracerProvider(resource=resource))
 tracer = trace.get_tracer(__name__)
-
 otlp_exporter = OTLPSpanExporter(endpoint="http://tempo:4317", insecure=True)
 span_processor = BatchSpanProcessor(otlp_exporter)
 trace.get_tracer_provider().add_span_processor(span_processor)
 
 app = FastAPI()
-Instrumentator().instrument(app).expose(app)
 
+Instrumentator().instrument(app).expose(app)
 FastAPIInstrumentor().instrument_app(app)
 LoggingInstrumentor().instrument()
 
